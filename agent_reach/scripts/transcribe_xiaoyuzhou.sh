@@ -361,6 +361,9 @@ if [ -z "$OUTPUT" ]; then
         echo "❌ 无法安全创建输出文件" >&2
         exit 1
     fi
+elif [ -L "$OUTPUT" ]; then
+    echo "❌ 输出路径不能是符号链接: $OUTPUT" >&2
+    exit 1
 fi
 
 {

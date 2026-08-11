@@ -1323,10 +1323,13 @@ def _detect_environment():
 
     # systemd-detect-virt
     try:
+        import shutil
         import subprocess
-        result = subprocess.run(["systemd-detect-virt"], capture_output=True, encoding="utf-8", errors="replace", timeout=3)
-        if result.returncode == 0 and result.stdout.strip() != "none":
-            indicators += 1
+        systemd_detect_virt = shutil.which("systemd-detect-virt")
+        if systemd_detect_virt:
+            result = subprocess.run([systemd_detect_virt], capture_output=True, encoding="utf-8", errors="replace", timeout=3)
+            if result.returncode == 0 and result.stdout.strip() != "none":
+                indicators += 1
     except Exception:
         pass
 
